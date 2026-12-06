@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-permukaan: #d1dbe4; /* color-1: latar halaman, garis pemisah */
+  --color-redup: #a3b7ca;     /* color-2: chip filter, placeholder, tombol nonaktif */
+  --color-aksen: #7593af;     /* color-3: ikon pendukung, border kartu produk */
+  --color-sekunder: #476f95;  /* color-4: tombol sekunder, hover, tab aktif */
+  --color-utama: #194a7a;     /* color-5: navbar, tombol utama, judul */
+}
