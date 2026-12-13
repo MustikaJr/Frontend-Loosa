@@ -1,35 +1,34 @@
 import { Routes, Route } from "react-router";
-import Navbar from "./components/navbar.jsx";
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+import RuteTerlindungi from "./components/RuteTerlindungi.jsx";
 import HalamanBeranda from "./pages/HalamanBeranda.jsx";
 import HalamanKatalog from "./pages/HalamanKatalog.jsx";
 import HalamanDetail from "./pages/HalamanDetail.jsx";
+import HalamanFavorit from "./pages/HalamanFavorit.jsx";
 import HalamanMasuk from "./pages/HalamanMasuk.jsx";
 import HalamanDaftar from "./pages/HalamanDaftar.jsx";
 import HalamanTidakDitemukan from "./pages/HalamanTidakDitemukan.jsx";
 
-// App hanya kerangka: Navbar dan footer tampil di semua halaman,
-// bagian tengahnya berganti mengikuti alamat.
 function App() {
   return (
-    <div className="min-h-screen bg-permukaan text-gray-900">
+    <div className="min-h-screen bg-latar text-gelap">
       <header>
         <Navbar />
       </header>
-      <main className="max-w-5xl mx-auto px-6 py-10">
+      <main className="max-w-[1248px] mx-auto px-6 py-8">
         <Routes>
           <Route path="/" element={<HalamanBeranda />} />
           <Route path="/produk" element={<HalamanKatalog />} />
-          {/* :id artinya "bagian ini boleh berisi apa saja", misalnya /produk/1 atau /produk/7 */}
           <Route path="/produk/:id" element={<HalamanDetail />} />
+          {/* Favorit hanya untuk yang sudah masuk */}
+          <Route path="/favorit" element={<RuteTerlindungi><HalamanFavorit /></RuteTerlindungi>} />
           <Route path="/masuk" element={<HalamanMasuk />} />
           <Route path="/daftar" element={<HalamanDaftar />} />
-          {/* Tanda * menangkap semua alamat yang tidak cocok dengan baris di atasnya */}
           <Route path="*" element={<HalamanTidakDitemukan />} />
         </Routes>
       </main>
-      <footer className="px-6 py-6 text-center text-sm text-sekunder border-t border-aksen">
-        <p>Loosa, tempat preloved untuk mahasiswa</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
