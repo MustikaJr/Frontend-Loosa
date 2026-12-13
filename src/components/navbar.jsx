@@ -19,14 +19,14 @@ function Navbar() {
   const navigate = useNavigate();
 
   const daftarTautan = [
-    { teks: "Beranda", alamat: "/" },
+    { teks: "Beranda", alamat: "/beranda" },
     { teks: "Katalog", alamat: "/produk" },
     { teks: "Favorit (" + daftarFavorit.length + ")", alamat: "/favorit" },
   ];
 
   function klikKeluar() {
     keluar();
-    navigate("/");
+    navigate("/beranda");
   }
 
   let bagianAkun = (
@@ -47,7 +47,7 @@ function Navbar() {
   return (
     <nav className="bg-white border-b border-permukaan">
       <div className="max-w-[1248px] mx-auto px-6 py-2 min-h-[76px] flex flex-wrap items-center gap-x-6 gap-y-2">
-        <Link to="/">
+        <Link to="/beranda">
           <img src={logo} alt="Loosa" className="h-14" />
         </Link>
         <div className="flex flex-wrap gap-1">

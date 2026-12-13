@@ -4,7 +4,7 @@ function HalamanTidakDitemukan() {
   return (
     <div>
       <h2 className="text-2xl font-bold text-utama">Halaman tidak ditemukan</h2>
-      <Link to="/" className="underline text-sekunder">Kembali ke beranda</Link>
+      <Link to="/beranda" className="underline text-sekunder">Kembali ke beranda</Link>
     </div>
   );
 }
