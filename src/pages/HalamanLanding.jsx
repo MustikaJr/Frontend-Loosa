@@ -2,11 +2,9 @@ import { Link, Navigate } from "react-router";
 import logo from "../assets/logo-loosa.png";
 import { useAuth } from "../AuthContext.jsx";
 
-// Halaman sambutan: layar penuh, tanpa Navbar dan footer.
 function HalamanLanding() {
   const { token } = useAuth();
 
-  // Yang sudah masuk tidak perlu melihat halaman sambutan lagi.
   if (token) {
     return <Navigate to="/beranda" replace />;
   }

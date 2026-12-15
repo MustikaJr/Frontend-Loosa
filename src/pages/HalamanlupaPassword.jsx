@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import LayoutAuth from "../components/LayoutAuth.jsx";
 
-// Hanya tampilan: Back-End belum punya endpoint reset password, jadi tidak ada email terkirim.
 function HalamanLupaPassword() {
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
