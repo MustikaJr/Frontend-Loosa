@@ -1,10 +1,7 @@
-﻿// Mengubah angka dari server jadi tulisan untuk ditampilkan.
-export function formatRupiah(angka) {
-  // Number(): jaga-jaga kalau harga datang sebagai teks dari server
+﻿export function formatRupiah(angka) {
   return "Rp" + Number(angka).toLocaleString("id-ID");
 }
 
-// durasi_pakai_bulan dari server berupa angka bulan.
 export function formatDurasi(bulan) {
   const b = Number(bulan);
   if (b === 0) {
@@ -21,7 +18,6 @@ export function formatDurasi(bulan) {
   return tahun + " Thn " + sisa + " Bln";
 }
 
-// Nomor 08xx diubah ke format 62xx yang dibutuhkan WhatsApp.
 export function linkWhatsApp(nomor, namaProduk) {
   let angka = String(nomor).replace(/\D/g, "");
   if (angka.startsWith("0")) {

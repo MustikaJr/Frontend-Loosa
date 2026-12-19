@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router";
 import logo from "../assets/logo-loosa.png";
 import { useAuth } from "../AuthContext.jsx";
 import { useFavorit } from "../FavoritContext.jsx";
+import { useKeranjang } from "../KeranjangContext.jsx";
 
 function kelasTautan(aktif) {
   let kelas = "px-[13px] py-[11px] rounded-[9px] text-[13px] font-bold ";
@@ -16,12 +17,14 @@ function kelasTautan(aktif) {
 function Navbar() {
   const { token, nama, keluar } = useAuth();
   const { daftarFavorit } = useFavorit();
+  const { daftarKeranjang } = useKeranjang();
   const navigate = useNavigate();
 
   const daftarTautan = [
     { teks: "Beranda", alamat: "/beranda" },
     { teks: "Katalog", alamat: "/produk" },
     { teks: "Favorit (" + daftarFavorit.length + ")", alamat: "/favorit" },
+    { teks: "Keranjang (" + daftarKeranjang.length + ")", alamat: "/keranjang" },
   ];
 
   function klikKeluar() {

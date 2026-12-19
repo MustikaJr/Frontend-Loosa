@@ -12,8 +12,8 @@ import HalamanDaftar from "./pages/HalamanDaftar.jsx";
 import HalamanLupaPassword from "./pages/HalamanlupaPassword.jsx";
 import HalamanEmailTerkirim from "./pages/HalamanEmailTerkirim.jsx";
 import HalamanTidakDitemukan from "./pages/HalamanTidakDitemukan.jsx";
+import HalamanKeranjang from "./pages/HalamanKeranjang.jsx";
 
-// Halaman layar penuh: tanpa Navbar dan footer.
 const halamanPenuh = ["/", "/masuk", "/daftar", "/lupa-password", "/lupa-password/terkirim"];
 
 function App() {
@@ -42,6 +42,7 @@ function App() {
           <Route path="/produk" element={<HalamanKatalog />} />
           <Route path="/produk/:id" element={<HalamanDetail />} />
           <Route path="/favorit" element={<RuteTerlindungi><HalamanFavorit /></RuteTerlindungi>} />
+          <Route path="/keranjang" element={<RuteTerlindungi><HalamanKeranjang /></RuteTerlindungi>} />
           <Route path="*" element={<HalamanTidakDitemukan />} />
         </Routes>
       </main>
