@@ -1,15 +1,19 @@
+import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router";
 import { useAmbilData } from "../useAmbilData.js";
 import { ALAMAT_PRODUK } from "../alamat.js";
 import { formatRupiah, formatDurasi, linkWhatsApp } from "../format.js";
 import { useAuth } from "../AuthContext.jsx";
 import { useFavorit } from "../FavoritContext.jsx";
+import { useKeranjang } from "../KeranjangContext.jsx";
 
 function HalamanDetail() {
   const { id } = useParams();
   const { data, status, pesan } = useAmbilData(ALAMAT_PRODUK + "/" + id);
   const { token } = useAuth();
   const { sudahFavorit, ubahFavorit } = useFavorit();
+  const { sudahDiKeranjang, tambahKeKeranjang } = useKeranjang();
+  const [pesanKeranjang, setPesanKeranjang] = useState("");
   const navigate = useNavigate();
 
   function klikFavorit() {
@@ -18,6 +22,15 @@ function HalamanDetail() {
       return;
     }
     ubahFavorit(data);
+  }
+
+  async function klikKeranjang() {
+    if (!token) {
+      navigate("/masuk");
+      return;
+    }
+    const hasil = await tambahKeKeranjang(data.id);
+    setPesanKeranjang(hasil.pesan);
   }
 
   let isi;
@@ -45,6 +58,29 @@ function HalamanDetail() {
       );
     }
 
+    // Tombol keranjang: tidak ada untuk barang terjual, dan berubah kalau sudah di keranjang.
+    let tombolKeranjang = null;
+    if (data.status !== "terjual") {
+      if (sudahDiKeranjang(data.id)) {
+        tombolKeranjang = (
+          <Link to="/keranjang" className="px-5 py-3 rounded-[9px] bg-chip text-center text-sm font-bold text-utama">
+            Sudah di keranjang. Lihat keranjang
+          </Link>
+        );
+      } else {
+        tombolKeranjang = (
+          <button type="button" onClick={klikKeranjang} className="px-5 py-3 rounded-[9px] border border-utama text-sm font-bold text-utama hover:bg-chip">
+            Tambah ke Keranjang
+          </button>
+        );
+      }
+    }
+
+    let teksPesanKeranjang = null;
+    if (pesanKeranjang !== "") {
+      teksPesanKeranjang = <p className="text-sm text-abu">{pesanKeranjang}</p>;
+    }
+
     let foto;
     if (data.image) {
       foto = <img src={data.image} alt={data.product_name} className="w-full h-full object-cover" />;
@@ -70,6 +106,8 @@ function HalamanDetail() {
           {catatan}
           <p className="text-sm text-abu">Penjual: {data.seller_name}</p>
           {tombolHubungi}
+          {tombolKeranjang}
+          {teksPesanKeranjang}
           <button
             type="button"
             onClick={klikFavorit}
